@@ -1,0 +1,12 @@
+name: coze-sandbox-keepalive
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Coze sandbox
+        run: |
+          curl -s -o /dev/null -w "HTTP %{http_code} in %{time_total}s\n" --max-time 20 https://b55c9efc-c8d3-4bf3-b737-4c034ede9535.dev.coze.site/ping
